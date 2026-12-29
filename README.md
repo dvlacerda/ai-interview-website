@@ -1,5 +1,7 @@
 # AI Job Interview Simulator (website version)
 
+**Live website:** https://ai-interview-website-eosin.vercel.app/
+
 A simple website connected to a language model through an API. It asks a question, waits for the answer, asks a second question, waits again, and then gives feedback.
 
 ## How it works
