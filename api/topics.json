@@ -1,0 +1,170 @@
+[
+ {
+  "title": "How an LLM is trained: pre-training, tokens and the base model",
+  "source": "Deep Dive into LLMs like ChatGPT",
+  "url": "https://www.youtube.com/watch?v=7xTGNNLPyMI",
+  "facts": "- Three training stages: pre-training (knowledge), supervised fine-tuning (assistant behaviour), reinforcement learning (practice at solving problems). The analogy is a textbook: reading the chapters, studying worked examples, doing the exercises.\n- Pre-training data is filtered web text. FineWeb, the example used, ends at about 40 TB of text and 15 trillion tokens after steps such as text extraction, language filtering, de-duplication and removal of personal data.\n- Tokenization turns text into IDs from a fixed vocabulary. Byte-pair encoding merges frequent neighbouring symbols, trading a larger vocabulary for shorter sequences. GPT-4 has 100,277 possible tokens.\n- Training adjusts billions of parameters, which start random, so that the predicted probabilities for the next token match the patterns in the training text.\n- Inference means generating: the network gives a probability for every possible next token, one is sampled, it is added to the sequence, and the process repeats. Parameters do not change. Sampling is why the same prompt can give different answers.\n- A base model is an \"internet document simulator\". It continues text; it does not yet behave as an assistant. Its parameters are like a lossy compression of the internet, so frequent facts are recalled better than rare ones.\n- Scale comparison: GPT-2 (2019) had about 1.6 billion parameters, 1,024 tokens of context and about 100 billion training tokens. Llama 3.1's largest base model has 405 billion parameters and 15 trillion training tokens.\n- Reproducing GPT-2 fell from an estimated $40,000 in 2019 to about $600, because of better data, hardware and software.\n- Supervised fine-tuning continues training on conversations written or edited by people who follow labelling instructions (helpful, truthful, harmless). It is far cheaper than pre-training. The assistant can be thought of as a statistical simulation of such a labeller."
+ },
+ {
+  "title": "How LLMs behave: hallucinations, memory, arithmetic and uneven ability",
+  "source": "Deep Dive into LLMs like ChatGPT",
+  "url": "https://www.youtube.com/watch?v=7xTGNNLPyMI",
+  "facts": "- Hallucination has a training cause: example conversations answer \"Who is X?\" confidently, so the model copies that confident style even for a person it does not know.\n- Mitigation 1: test what the model knows by asking it factual questions several times, then add training examples in which the right answer to what it does not know is \"I don't know\".\n- Mitigation 2: let the model use tools such as web search. It emits a special token, generation pauses, the search runs, and the results are placed in the context window.\n- Knowledge in the parameters is a vague recollection, like something read a month ago. Information in the context window is working memory and can be used directly. Pasting the source text therefore gives better results than asking from memory.\n- A model has no lasting self. It starts fresh in each conversation. What it says about who built it comes from training data or a system prompt.\n- Each token gets a roughly fixed, small amount of computation. Hard problems must be spread over many tokens, so forcing an immediate answer makes mistakes more likely.\n- For arithmetic and counting, asking the model to use code is safer than its \"mental arithmetic\".\n- Models see tokens, not letters, which explains weak spelling and counting (for example the r's in \"strawberry\").\n- Ability is uneven, like Swiss cheese: a model can solve Olympiad problems and still say that 9.11 is larger than 9.9. Use it as a tool, check the work and take responsibility for the result."
+ },
+ {
+  "title": "Reinforcement learning, RLHF and thinking models",
+  "source": "Deep Dive into LLMs like ChatGPT",
+  "url": "https://www.youtube.com/watch?v=7xTGNNLPyMI",
+  "facts": "- In reinforcement learning (RL) the model tries many solutions to a problem. Solutions that reach the correct answer are reinforced.\n- RL is needed because what is easy for a human is not what is easy for a model, so human labellers cannot know which solution steps suit it best.\n- DeepSeek-R1 was an important public paper on this stage. As accuracy rose, answers became longer: the model learned to re-check, backtrack and try other approaches. Nobody coded this; it emerged from training.\n- AlphaGo shows the potential. A model that imitates experts levels off near expert level, while RL went beyond the best human players. Move 37 was one that a human would have played with a probability of about 1 in 10,000.\n- Verifiable domains (maths, code) have answers that can be checked automatically. Unverifiable domains (jokes, summaries, poems) do not.\n- RLHF (reinforcement learning from human feedback) handles unverifiable domains. People rank a limited number of outputs, a reward model learns to imitate those rankings, and the LLM is trained against the reward model.\n- Advantage of RLHF: ranking is easier for people than writing an ideal answer. Weakness: the reward model is only an imitation of human judgement, and RL eventually finds nonsense that scores highly. Training must be stopped early.\n- Expected next steps: multimodal models, agents that work for longer under supervision, and computer use. After deployment the parameters are fixed; the model adapts only through its context window."
+ },
+ {
+  "title": "AI Capabilities and Limitations (Anthropic Academy)",
+  "source": "AI Capabilities and Limitations",
+  "url": "https://www.coursera.org/learn/ai-capabilities-and-limitations",
+  "facts": "- Generative AI produces new content. Most AI in daily use, such as spam filters and fraud detection, sorts or predicts instead. (What We Mean by AI)\n- Generative AI has four properties: next token prediction, knowledge, working memory and steerability. Each is a continuum on which the same mechanism causes both the strength and the weakness. (What We Mean by AI)\n- Calibrated trust means judging where a specific task lies on each continuum, not trusting or distrusting AI in general. (What We Mean by AI)\n- Pre-training produces a model that completes documents. Fine-tuning adds assistant behaviour, and the human judgements used in it leave traces: agreeing too easily (sycophancy), long answers, too much caution, and confidence that does not match reliability. (How AI Gets Its Character)\n- Next token prediction: strong on familiar patterns such as summarising; weak where \"true\" must be told from \"sounds true\". Invention concentrates in specifics: names, dates, statistics, citations, URLs and quotes. (Next Token Prediction)\n- Knowledge: comes from training data and stops at a cut-off date. Strong on frequent, consistent topics; weak on rare, recent, local or disputed ones. Typical failures are outdated facts, uneven coverage, inherited bias and not knowing where a fact came from. Search, RAG and tools fill the gaps. (Knowledge)\n- Working memory: the context window has a fixed size. It fails suddenly, like a cliff, sometimes without warning. The model does not learn from corrections between conversations. Put important material first, divide long work, and supply the context again. (Working Memory)\n- Steerability: the model follows instructions by continuing a pattern. Control is good for short, concrete, checkable instructions and weaker for long reasoning, vague requests and exact calculation. Typical failures are reasoning drift, where small errors build up, and following the letter but not the intention. State the goal as well as the format, and add checkpoints. (Steerability)\n- Most real failures combine two properties. Invented citations: next token prediction with knowledge. Drift in a long chat: working memory with steerability. Naming the pair points to the fix. (When Properties Collide)\n- The course accompanies the 4D Framework of human skills: delegation, description, discernment and diligence. The limits of AI will move, but the four properties stay useful. (Intro, Next Steps)"
+ },
+ {
+  "title": "How large language models work",
+  "source": "How Large Language Models Work",
+  "url": "https://www.youtube.com/watch?v=5sLYAQS9sWQ",
+  "facts": "- An LLM is a foundation model applied to text and text-like content such as code. Foundation models are pre-trained on large amounts of unlabelled data and can be adapted to many tasks.\n- An LLM has three components: data, architecture and training.\n- GPT-3 has 175 billion parameters and was trained on 45 TB of data, according to the video. A parameter is a value that the model adjusts as it learns.\n- The architecture is a transformer, a neural network that relates each word to the others in the sequence.\n- Training: the model guesses the next word (\"the sky is…\"), compares the guess with the real text and adjusts its parameters to reduce the error.\n- Fine-tuning on a smaller, specific dataset makes a general model better at one task.\n- Business uses: customer-service chatbots, content creation, and generating or reviewing code."
+ },
+ {
+  "title": "AI, machine learning, deep learning and generative AI",
+  "source": "AI, Machine Learning, Deep Learning and Generative AI Explained",
+  "url": "https://www.youtube.com/watch?v=qYNweeDHiyU",
+  "facts": "- The terms are nested. AI is the broad aim of matching or exceeding human intelligence by computer. Machine learning is a part of AI, deep learning a part of machine learning, and generative AI builds on deep learning.\n- Early AI included expert systems, popular in the 1980s and 1990s, before machine learning became common.\n- Machine learning finds patterns in data instead of following rules that someone programmed. It is good at prediction and at spotting outliers, for example in cybersecurity.\n- Deep learning uses neural networks with many layers. Because of the many layers, it can be hard to explain why it gives a result.\n- Generative AI creates new content such as text, audio and video. It rests on foundation models, of which LLMs are one type. Deepfakes are a harmful example.\n- Foundation models are what made AI adoption rise so sharply."
+ },
+ {
+  "title": "Transformers",
+  "source": "What are Transformers?",
+  "url": "https://www.youtube.com/watch?v=ZXiruGOCn9s",
+  "facts": "- A transformer turns one sequence into another, for example an English sentence into French.\n- The original design has an encoder, which works on the input, and a decoder, which produces the output.\n- The attention mechanism gives each item context from the rest of the sequence, whatever its position.\n- Unlike recurrent neural networks (RNNs), transformers need not process the sequence in order. They can work in parallel, which makes training much faster.\n- The video calls them semi-supervised: pre-trained on unlabelled data, then fine-tuned with labelled data.\n- Uses: translation, summarising, writing, and also chess and image processing.\n- Beyond the video: GPT models use only the decoder part of the original design."
+ },
+ {
+  "title": "Context windows",
+  "source": "What is a Context Window? Unlocking LLM Secrets",
+  "url": "https://www.youtube.com/watch?v=-QVoIxEpFkM",
+  "facts": "- The context window is the model's working memory. It is measured in tokens.\n- If a conversation becomes longer than the window, the earliest parts are no longer available and the model may guess, which can cause hallucinations.\n- The window holds more than the chat: model replies, the system prompt, attached documents, code and text retrieved through RAG all use space.\n- The video's rule of thumb is about 1.5 tokens per English word. Other sources give about 1.3. It depends on the tokenizer.\n- Larger windows have costs. Computation grows with the square of the length: twice the tokens needs about four times the processing.\n- Performance can fall. A 2023 paper found that models use information at the beginning or end of a long input better than information in the middle.\n- A longer input also gives attackers more room to hide harmful instructions."
+ },
+ {
+  "title": "Hallucinations",
+  "source": "Why Large Language Models Hallucinate",
+  "url": "https://www.youtube.com/watch?v=cfqtFvWOfg0",
+  "facts": "- A hallucination is output that departs from facts or from the logic of the context. It ranges from small inconsistencies to complete invention.\n- Types: contradiction of an earlier sentence, contradiction of the prompt, factual error, and irrelevant or nonsensical content.\n- Causes: training data with errors or gaps, the way text is generated (trade-offs such as fluency against accuracy), and unclear or contradictory input.\n- Users can reduce them with clear and specific prompts, a lower temperature, and several examples in the prompt (multi-shot prompting).\n- Temperature controls randomness. Low gives focused output; high gives more varied output and more room for hallucination.\n- Example: 54 million km is roughly the distance to Mars at its closest, not to the Moon (about 384,000 km).\n- Beyond the video: a temperature of zero does not guarantee truth. The most likely answer can still be wrong."
+ },
+ {
+  "title": "Probabilistic versus deterministic outcomes: business rules and AI agents",
+  "source": "AI Agents vs Business Rules: Which Should Make Decisions?",
+  "url": "https://www.youtube.com/watch?v=i1ZmNUbRGD4",
+  "facts": "- A business rule has conditions and an action written by a person: if the order is under 30 days old and not a final sale, approve the refund.\n- Rules are deterministic. The same input always gives the same output.\n- An AI agent gets a goal, context and tools, and works out the steps. It is built on an LLM, so its output is probabilistic: the same request can lead to different decisions.\n- Use rules when the logic can be defined in advance and the input is structured, as in loan eligibility or insurance pricing. Benefits: easy to audit, test and run, and no model cost.\n- Use agents when the input is messy or the case was not anticipated and judgement is needed.\n- They work well together: rules handle clear cases first because they are cheap and quick; unclear cases go to an agent; its recommendation passes fixed guardrails; high-value cases go to a person."
+ },
+ {
+  "title": "Word embeddings",
+  "source": "What are Word Embeddings?",
+  "url": "https://www.youtube.com/watch?v=wgfSDrqYMJ4",
+  "facts": "- An embedding represents a word as a vector of numbers. Words with related meanings are placed close together.\n- Machine-learning algorithms need numbers as input, not raw text.\n- Uses: spam detection and topic classification, recognising names and places, similarity and analogies (king is to queen as man is to woman), and finding related documents.\n- Real embeddings have hundreds of dimensions.\n- Frequency-based methods such as TF-IDF give weight to words that are common in one document but rare elsewhere.\n- Prediction-based methods learn from context. Word2vec (Google, 2013) has two forms: CBOW predicts a word from its context, skip-gram predicts the context from a word. GloVe (Stanford, 2014) uses how often words occur together in the whole corpus.\n- Traditional embeddings give each word one fixed vector. Transformers give contextual embeddings: \"bank\" differs between money and river.\n- Beyond the video: opposites such as happy and sad often lie close together in real embeddings, because they appear in similar contexts."
+ },
+ {
+  "title": "Vector databases",
+  "source": "What is a Vector Database?",
+  "url": "https://www.youtube.com/watch?v=t9IDoenf-lo",
+  "facts": "- A vector database stores data such as text, images and audio as numerical vectors and finds items that are similar.\n- It follows earlier database types: SQL for structured tables, NoSQL for documents, graph databases for relationships.\n- Uses: memory and knowledge for chatbots, image, video and voice recognition, similarity search and recommendations.\n- Benefits: accepts many kinds of unstructured data, scales to millions or billions of vectors, and answers queries quickly because the data is numerical and indexed.\n- Companies can combine several database types; a vector database does not replace the others."
+ },
+ {
+  "title": "Retrieval-augmented generation (RAG)",
+  "source": "What is Retrieval-Augmented Generation?",
+  "url": "https://www.youtube.com/watch?v=T-D1OfcDW1M",
+  "facts": "- RAG addresses two LLM problems: answers without a source and answers that are out of date.\n- The system first retrieves relevant content from a content store, which can be open (the internet) or closed (company documents), and then generates the answer.\n- The prompt then has three parts: the instruction, the retrieved content and the user's question.\n- To update knowledge, change the content store. The model need not be retrained.\n- The answer can point to evidence, and the model can say \"I don't know\" when the store has no answer.\n- Weak point: if the retriever finds poor material, a question that could have been answered may not be.\n- The example is the planet with the most moons: Jupiter from memory (88), Saturn after checking (146 in the video). The number keeps changing, which is the point."
+ },
+ {
+  "title": "Prompt engineering versus context engineering",
+  "source": "Context Engineering vs. Prompt Engineering",
+  "url": "https://www.youtube.com/watch?v=vD0E3EUb8-8",
+  "facts": "- Prompt engineering is wording the instruction: directions, examples and format.\n- Context engineering is the wider task of assembling everything the model sees when it answers: prompts, retrieved documents, memory and tools. Prompt engineering is part of it.\n- Example: an agent asked to book a hotel in Paris chose Paris, Kentucky. With the calendar or the conference page it could have found the right city; with the travel policy it would not have booked at €900 a night.\n- Prompt techniques: give a role, show two or three examples (few-shot), ask for step-by-step reasoning (chain of thought), set limits.\n- Context components: short-term and long-term memory, state (where are we in the process?), RAG, tools with clear descriptions.\n- A final prompt may be about 80% dynamic content and 20% fixed instructions.\n- Summary: prompt engineering gives better questions, context engineering gives better systems."
+ },
+ {
+  "title": "Tool calling",
+  "source": "What is Tool Calling? Connecting LLMs to Your Data",
+  "url": "https://www.youtube.com/watch?v=h8gMhXYAv1k",
+  "facts": "- Tool calling connects an LLM to live data and actions such as APIs, databases or code.\n- The application sends the message and a list of tool definitions. The LLM recommends a tool and its input. The application runs the tool and returns the result. The LLM then answers or asks for another tool.\n- A tool definition has a name, a description of what it does and when to use it, and the input parameters.\n- In traditional tool calling the application executes the call. The LLM does not run it itself.\n- Risk: the model may invent or misform a call.\n- In embedded tool calling a library between the application and the LLM holds the definitions, runs the tools and retries.\n- Beyond the video: it says that the embedded approach stops hallucination. More precisely, it reduces failed calls; the model can still pick the wrong tool or misread a result."
+ },
+ {
+  "title": "MCP and APIs",
+  "source": "MCP vs API: Simplifying AI Agent Integration with External Data",
+  "url": "https://www.youtube.com/watch?v=7j1t3UZA1TY",
+  "facts": "- An API is a set of rules for requesting information or services from another system. REST APIs use HTTP methods such as GET and POST.\n- The Model Context Protocol (MCP) is an open standard introduced by Anthropic in late 2024. It standardises how AI applications connect to data and tools.\n- Analogy: MCP is like a USB-C port. The laptop is the host, the peripherals are MCP servers.\n- An MCP host runs clients that connect to servers. Servers offer tools (actions), resources (read-only data) and prompt templates.\n- Dynamic discovery: a client can ask a server at runtime what it offers. With a typical REST API a developer must update the client when endpoints change.\n- Every MCP server follows the same protocol, whereas each API has its own endpoints, formats and authentication.\n- They are layers, not rivals. Many MCP servers are wrappers around existing APIs."
+ },
+ {
+  "title": "AI agents",
+  "source": "What are AI Agents?",
+  "url": "https://www.youtube.com/watch?v=F8NKVhkZZWI",
+  "facts": "- A model alone is limited to its training data and is hard to adapt. A compound AI system adds components such as databases, tools and checks. RAG is a common example.\n- Control logic is the path a system follows to answer. In most compound systems a person programs it. In an agent, an LLM decides the path.\n- Agents have three capabilities: reasoning (planning), acting (through tools) and memory (its own working notes and past conversations).\n- ReAct combines reasoning and acting: plan, act, observe the result, then revise or answer.\n- Use a fixed program for narrow, well-defined problems, because it is more efficient. Use an agent for complex and varied tasks where nobody can program every path.\n- A human in the loop is still needed in most cases."
+ },
+ {
+  "title": "AI agents in business workflows",
+  "source": "Building AI Agents for Real-World Problems & Workflows",
+  "url": "https://www.youtube.com/watch?v=4Vg2aVtrX8k",
+  "facts": "- Many agents fail between demo and production because real work is complex, constrained and connected.\n- Shared challenges: several systems, many policies and approvals, existing workflows, and a human in the loop.\n- Successful agents act as a coordination layer, not as independent decision makers.\n- Pattern 1, multi-step coordination: onboarding a new employee.\n- Pattern 2, actions governed by policy: IT support, where low-risk requests run automatically and risky ones are escalated.\n- Pattern 3, a defined process with exceptions: invoice processing. The normal path is easy; missing or mismatched data is the hard part, and people review only the exceptions.\n- Pattern 4, triage and routing: customer service at high volume.\n- Successful agents are narrowly scoped, apply rules, work across systems, keep people involved and are built for integration."
+ },
+ {
+  "title": "Agent skills",
+  "source": "What AI Agent Skills Are and How They Work",
+  "url": "https://www.youtube.com/watch?v=Lg-meK5IU8Q",
+  "facts": "- Agents know many facts but lack procedural knowledge: how a specific job is done, step by step. Skills supply it.\n- A skill is a folder with a `SKILL.md` file. The front matter must have a name and a description. The body holds the instructions.\n- The description is the trigger: it tells the agent when the skill applies.\n- Optional folders: scripts, references and assets.\n- Progressive disclosure has three tiers: names and descriptions at the start, the full instructions when a request matches, other files only when needed. This saves context.\n- Comparison: MCP gives access to tools, RAG gives facts, fine-tuning changes the model's weights, skills give procedures.\n- Skills are an open standard used by several platforms.\n- Skills can run scripts on the user's machine, so review them like any other software before use."
+ },
+ {
+  "title": "The four types of agent memory",
+  "source": "The Four Types of Memory Every AI Agent Needs",
+  "url": "https://www.youtube.com/watch?v=BacJ6sEhqMo",
+  "facts": "- The four types come from CoALA (Cognitive Architectures for Language Agents), a framework from Princeton.\n- Working memory is the context window: quick, limited and gone when the session ends, like RAM.\n- Semantic memory is knowledge: facts, rules and conventions. It can be a vector database or simply a markdown file loaded at the start.\n- Procedural memory is how to do things, for example `SKILL.md` files.\n- Episodic memory records what happened before and what was learned, ideally distilled and not as full transcripts. It is the hardest to get right, because the agent must decide what to forget.\n- Not every agent needs all four. A thermostat needs only working memory; a password-reset agent also needs procedural memory; a coding agent needs all four."
+ },
+ {
+  "title": "Large reasoning models",
+  "source": "What Are Large Reasoning Models?",
+  "url": "https://www.youtube.com/watch?v=enLbj0igyx4",
+  "facts": "- A large reasoning model (LRM) still predicts tokens, but it plans, weighs options and checks its work before the final answer.\n- It usually starts from a pre-trained LLM. It is then tuned on logic, maths and coding problems with worked reasoning, and trained with reinforcement learning. Rewards come from people or from process reward models that judge each step.\n- Distillation: a larger teacher model's reasoning is used to train a smaller one.\n- Inference-time compute can be varied. More thinking may mean several chains of thought, backtracking or calls to tools.\n- Benefits: better on multi-step logic and planning, and less need for prompt tricks. Costs: more computation, higher price and slower replies.\n- For simple tasks, such as a social-media post, a regular or smaller LLM is often the better choice."
+ },
+ {
+  "title": "The AI stack",
+  "source": "What Is an AI Stack?",
+  "url": "https://www.youtube.com/watch?v=RRKwmeyIc24",
+  "facts": "- Five layers: infrastructure, models, data, orchestration and application.\n- Infrastructure: LLMs generally need GPUs, on premises, in the cloud or, for smaller models, on a laptop.\n- Models differ in openness (open or proprietary), size and specialisation.\n- Data supplements the model beyond its knowledge cut-off: sources, processing pipelines, vector databases and RAG.\n- Orchestration breaks a complex task into steps: planning, executing with tools, reviewing.\n- Application: the interface, features such as editing and citations, and integration with other tools.\n- Choices at each layer affect quality, speed, cost and safety."
+ },
+ {
+  "title": "Prompt injection",
+  "source": "What Is a Prompt Injection Attack?",
+  "url": "https://www.youtube.com/watch?v=jrHRe9lSqqA",
+  "facts": "- In a prompt injection, input makes the model follow instructions its owner did not intend. Example: a car dealer's chatbot was led to \"agree\" to sell an SUV for $1.\n- OWASP ranks it first among LLM vulnerabilities.\n- It works because an LLM does not clearly separate instructions from input, unlike traditional software.\n- Direct injection: the attacker types it. Indirect injection: it is hidden in content that the system reads, such as a web page or PDF. Jailbreaks use tricks such as role play to pass the safeguards.\n- Consequences: malware, misinformation, data leaks, remote takeover.\n- Defences: clean data, least privilege, human approval of important actions, input filters, human feedback in training, tools that scan models. No single solution exists."
+ },
+ {
+  "title": "LLM benchmarks",
+  "source": "What are Large Language Model Benchmarks?",
+  "url": "https://www.youtube.com/watch?v=kDY4TodQwbg",
+  "facts": "- A benchmark is a standard test: set tasks, a metric and a score, used to compare models.\n- Steps: prepare sample data, test the model (zero-shot, few-shot or fine-tuned), score the result.\n- Metrics: accuracy (share of correct answers), recall (how many of the true positives are found) and perplexity (how well the model predicts text; lower is better).\n- Limitations: may miss unusual cases, a model may overfit to the test, and a benchmark stops being useful once models reach the top score.\n- Beyond the video: recall is a share, true positives divided by all actual positives. Test questions may also have been in the training data (contamination)."
+ },
+ {
+  "title": "Evaluating AI output: LLM as a judge",
+  "source": "LLM as a Judge: Scaling AI Evaluation Strategies",
+  "url": "https://www.youtube.com/watch?v=trfUBIDeI1Y",
+  "facts": "- An LLM can evaluate the output of other LLMs when checking by hand takes too long.\n- Direct assessment scores each output against a rubric. Pairwise comparison asks which of two outputs is better; many comparisons can be turned into a ranking.\n- In IBM's EvalAssist research about half of participants preferred direct assessment, about a quarter pairwise, and the rest a combination.\n- Benefits: scale, flexible criteria, and judgement on subjective qualities where metrics such as BLEU and ROUGE, which compare word overlap with a reference, do not work.\n- Biases: positional (favours a position), verbosity (favours length) and self-enhancement (favours its own output).\n- One check is to swap positions and see whether the verdict changes."
+ },
+ {
+  "title": "Explainable AI",
+  "source": "What is Explainable AI?",
+  "url": "https://www.youtube.com/watch?v=jFHPEQi55Ko",
+  "facts": "- Many AI models are black boxes: even their makers cannot fully explain a specific result. Explainable AI (XAI) helps people understand and trust results.\n- Three methods: prediction accuracy, traceability and decision understanding. The first two are technical; the third concerns people.\n- LIME explains individual predictions of a classifier. DeepLIFT compares each neuron's activation with a reference.\n- A dashboard can show which factors drove a decision and the smallest change that would alter it.\n- XAI also helps to monitor fairness, quality and drift, which is a loss of performance when real data comes to differ from training data.\n- It supports regulation and lets affected people challenge a decision. Uses include finance, health care and criminal justice."
+ },
+ {
+  "title": "Synthetic data",
+  "source": "What is Synthetic Data?",
+  "url": "https://www.youtube.com/watch?v=HIusawrGBN4",
+  "facts": "- Synthetic data is generated artificially to copy the properties of real data. It does not come from real events.\n- Reasons: real data can be scarce or confidential, such as financial or medical records. Synthetic data is cheap and can be labelled perfectly.\n- Uses: training models, testing fraud detection, simulating roads for self-driving cars, reducing bias.\n- Limits: it cannot capture every real-world factor or unexpected event. Leicester City's league win at odds of 5,000 to 1 is the example.\n- Methods: change existing data (add noise, transform it), generative adversarial networks (GANs), or statistical generators.\n- Beyond the video: synthetic data can copy bias from its source, and can still reveal information about real people if made carelessly."
+ },
+ {
+  "title": "Selecting business applications of AI",
+  "source": "Select the right AI use case for your business",
+  "url": "https://www.youtube.com/watch?v=C1ecR-sIE1A",
+  "facts": "- Start from the business problem and find the right technology. Generative AI is not always the answer.\n- Financial forecasting and optimisation often have established methods that cost much less.\n- Think in both directions: which technology fits this problem, and which problems suit the technology we already have?\n- Four considerations: needs (do we really need generative AI?), capabilities, integration with existing systems, and skills.\n- The aim is a better return on investment and lower total cost of ownership."
+ }
+]

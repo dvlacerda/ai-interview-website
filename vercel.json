@@ -1,0 +1,3 @@
+{
+  "functions": { "api/interview.js": { "maxDuration": 60, "includeFiles": "api/topics.json" } }
+}

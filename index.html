@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Job Interview Simulator</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>AI Job Interview Simulator</h1>
+    <p>Two questions on how AI works and how businesses use it. Feedback comes after your second answer.</p>
+  </header>
+
+  <section id="log" aria-live="polite"></section>
+  <p id="status" role="status"></p>
+
+  <button id="start" type="button">Start interview</button>
+
+  <form id="form" hidden>
+    <label for="answer">Your answer</label>
+    <textarea id="answer" rows="6" maxlength="2000" required></textarea>
+    <button type="submit">Send answer</button>
+  </form>
+
+  <div id="end" hidden>
+    <button id="download" type="button">Download transcript</button>
+    <button id="again" type="button" class="secondary">New interview</button>
+  </div>
+
+  <footer>Questions and feedback are written by a language model and can contain mistakes. Your answers are sent to the model provider, so leave out personal data.</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
