@@ -5,7 +5,8 @@ import { readFileSync } from "node:fs";
 const topics = JSON.parse(readFileSync(new URL("./topics.json", import.meta.url), "utf8"));
 
 const BASE_URL = process.env.LLM_BASE_URL || "https://generativelanguage.googleapis.com/v1beta/openai";
-const MODEL = process.env.LLM_MODEL || "gemini-3.5-flash";
+// If the first model is busy or slow, the next one is tried.
+const MODELS = (process.env.LLM_MODELS || "gemini-3.5-flash,gemini-3.1-flash-lite").split(",");
 const MAX_ANSWER = 2000; // characters
 
 const ROLE = `You are a friendly, professional interviewer for an entry-level business position involving AI.
@@ -52,18 +53,19 @@ Judge meaning, not wording. Give credit only for what was written. An empty or e
 
 const REQUIRED = { question1: [], question2: ["q1", "a1"], feedback: ["q1", "a1", "q2", "a2"] };
 
-async function askModel(prompt) {
+async function askModel(model, prompt) {
   const response = await fetch(`${BASE_URL}/chat/completions`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.LLM_API_KEY}` },
     body: JSON.stringify({
-      model: MODEL,
+      model,
+      reasoning_effort: "low", // enough for this task, and much faster
       messages: [
         { role: "system", content: ROLE },
         { role: "user", content: prompt },
       ],
     }),
-    signal: AbortSignal.timeout(50_000),
+    signal: AbortSignal.timeout(27_000),
   });
   if (!response.ok) throw new Error(`Model API returned ${response.status}: ${(await response.text()).slice(0, 300)}`);
   const text = (await response.json()).choices?.[0]?.message?.content?.trim();
@@ -101,12 +103,15 @@ export async function POST(request) {
   }
   const [t1, t2] = ids.map((i) => topics[i]);
 
-  try {
-    const text = await askModel(PROMPTS[body.step]({ t1, t2, ...input }));
-    const sources = [t1, t2].map(({ source, url }) => ({ source, url }));
-    return reply({ text, topics: ids, ...(body.step === "feedback" && { sources, model: MODEL }) });
-  } catch (error) {
-    console.error(error);
-    return reply({ error: "The AI service did not answer. Please try again in a moment." }, 502);
+  const prompt = PROMPTS[body.step]({ t1, t2, ...input });
+  for (const model of MODELS) {
+    try {
+      const text = await askModel(model, prompt);
+      const sources = [t1, t2].map(({ source, url }) => ({ source, url }));
+      return reply({ text, topics: ids, ...(body.step === "feedback" && { sources, model }) });
+    } catch (error) {
+      console.error(model, error);
+    }
   }
+  return reply({ error: "The AI service did not answer. Please try again in a moment." }, 502);
 }

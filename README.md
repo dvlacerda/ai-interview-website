@@ -16,6 +16,6 @@ The candidate's answers are marked as data in the prompt, and the model is told 
 | --- | --- |
 | `LLM_API_KEY` | Required. Key of the model provider. |
 | `LLM_BASE_URL` | Optional. Any OpenAI-compatible API. Default: Google Gemini. |
-| `LLM_MODEL` | Optional. Default: `gemini-3.5-flash`. |
+| `LLM_MODELS` | Optional. Models in order of preference; the next one is tried if one does not answer. Default: `gemini-3.5-flash,gemini-3.1-flash-lite`. |
 
 Deploy the folder on Vercel with these variables, or run it locally with Node 20 or newer: set `LLM_API_KEY` and run `node dev-server.js`.
