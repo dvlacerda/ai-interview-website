@@ -6,7 +6,7 @@ const topics = JSON.parse(readFileSync(new URL("./topics.json", import.meta.url)
 
 const BASE_URL = process.env.LLM_BASE_URL || "https://generativelanguage.googleapis.com/v1beta/openai";
 // If the first model is busy or slow, the next one is tried.
-const MODELS = (process.env.LLM_MODELS || "gemini-3.5-flash,gemini-3.1-flash-lite").split(",");
+const MODELS = (process.env.LLM_MODELS || "gemini-3.1-flash-lite,gemini-3.5-flash").split(",");
 const MAX_ANSWER = 2000; // characters
 
 const ROLE = `You are a friendly, professional interviewer for an entry-level business position involving AI.
